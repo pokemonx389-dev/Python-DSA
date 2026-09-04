@@ -7,8 +7,16 @@ Cách 1: Phương pháp thông thường (Tính từng lũy thừa x^k rồi nh�
 Cách 2: Phương pháp Horner: P(x) = a0 + x*(a1 + x*(a2 + ... + x*(an-1 + an*x)...))
 """
 
+import sys
 import time
 import random
+
+# Đảm bảo in tiếng Việt có dấu mượt mà trên mọi terminal Windows
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
 
 def cach_1_thong_thuong(coeffs, x):
     """

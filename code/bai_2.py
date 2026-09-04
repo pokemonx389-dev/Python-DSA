@@ -10,6 +10,15 @@ TÀI LIỆU NÀY GỒM 2 PHẦN:
 2. TOÀN BỘ LỜI GIẢI CHI TIẾT & CHỨNG MINH TOÁN HỌC (BÀI TẬP 1 & 2)
 """
 
+import sys
+
+# Đảm bảo in tiếng Việt có dấu mượt mà trên mọi terminal Windows
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+
 # ==============================================================================
 # PHẦN 1: MÔ PHỎNG THUẬT TOÁN EXAMPLE(A) & ĐẾM PHÉP TOÁN THỰC TẾ
 # ==============================================================================
