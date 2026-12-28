@@ -1,0 +1,117 @@
+:root {
+  --ink: #132d48;
+  --muted: #546e85;
+  --aqua: #006e75;
+  --paper: #f1f6fa;
+}
+.stApp {background: var(--paper); color: var(--ink);}
+[data-testid="stHeader"] {background: transparent; height: 2.6rem;}
+[data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {display: none;}
+.stMainBlockContainer, .block-container {
+  max-width: 1050px !important;
+  padding: clamp(30px, 7vh, 82px) 32px 32px !important;
+}
+.intro, .ticket, .form-title, .foot, [data-testid="stWidgetLabel"] p {
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.intro {display: flex; align-items: center; gap: 19px; margin: 0 0 15px;}
+.mark {
+  display: grid; place-items: center; flex: 0 0 58px; height: 58px;
+  color: white; background: var(--aqua); border-radius: 17px;
+  box-shadow: 0 6px 16px #006e7521;
+}
+.intro h1 {
+  margin: 0; padding: 0; color: var(--ink); letter-spacing: -.9px;
+  font-size: clamp(26px, 3.2vw, 36px); font-weight: 740; line-height: 1.2;
+}
+.sub {color: var(--muted); font-size: 16px; line-height: 1.45; margin-top: 6px;}
+[data-testid="stForm"], .ticket {
+  border-radius: 21px !important; background: white; color: var(--ink);
+  box-shadow: 0 8px 30px #1739540b, 0 1px 4px #1739540a;
+}
+[data-testid="stForm"] {
+  padding: 27px 29px 29px !important;
+  border: 1px solid #e0e8ef !important;
+}
+.form-title {font-size: 21px; font-weight: 700; line-height: 1.4; margin: 0 0 5px;}
+[data-testid="stWidgetLabel"] p {color: #334e68; font-size: 14px; font-weight: 600;}
+[data-baseweb="select"] > div, [data-baseweb="input"] {
+  border-radius: 10px; background: #f5f8fb; min-height: 44px;
+  border-color: #dce6ee; color: var(--ink);
+}
+[data-testid="stFormSubmitButton"] button {
+  margin-top: 9px; min-height: 48px; border-radius: 11px;
+  background: var(--aqua); color: white; border: 0;
+}
+[data-testid="stFormSubmitButton"] button:hover {background: #07575e; color: white;}
+[data-testid="stFormSubmitButton"] button p {font-size: 16px; font-weight: 650;}
+.ticket {overflow: hidden; line-height: 1.35;}
+.sky {
+  background: linear-gradient(115deg, #102d50 0%, #145073 70%, #0b6879 100%);
+  color: white; padding: 25px 29px 24px; position: relative; overflow: hidden;
+}
+.flight-art {position: absolute; height: 100%; top: 0; right: -7px; max-width: 48%;}
+.sky div {position: relative;}
+.eyebrow {font-size: 15px; font-weight: 550; color: #ceebfa;}
+.price {font-size: clamp(37px,4.3vw,50px); font-weight: 730; letter-spacing: -1.5px; margin: 4px 0;}
+.price small {font-size: 21px; font-weight: 550; letter-spacing: 0; color: #c7f8ed;}
+.route {font-size: 15px; font-weight: 550;}
+.route span {color: #76d8d1; padding: 0 6px;}
+.stub {padding: 23px 29px 25px;}
+.summary, .other {display: grid; gap: 16px; grid-template-columns: 1fr 1fr;}
+.stub span {display: block; color: var(--muted); font-size: 13px;}
+.stub strong {display: block; color: var(--ink); font-size: 16px; font-weight: 650; margin-top: 3px;}
+.tear {position: relative; border-top: 2px dashed #dbe6ee; margin: 21px -29px 17px;}
+.tear:before, .tear:after {
+  content: ""; position: absolute; top: -12px; height: 22px; width: 22px;
+  border-radius: 50%; background: var(--paper);
+}
+.tear:before {left: -11px;} .tear:after {right: -11px;}
+.other-title {font-weight: 650; font-size: 14px; margin-bottom: 12px;}
+.other-title span {display: inline; font-weight: 400;}
+.other {grid-template-columns: repeat(3, 1fr); gap: 0;}
+.other strong {color: var(--aqua); font-size: 18px;}
+.other div:not(:first-child) {border-left: 1px solid #dce6ee; padding-left: 20%;}
+.foot {padding-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.5;}
+.foot span {float: right;}
+@media (max-width: 875px) {
+  .stMainBlockContainer, .block-container {padding: 34px 18px 30px !important;}
+  [data-testid="stForm"], .stub, .sky {padding: 20px !important;}
+  .tear {margin-left: -20px; margin-right: -20px;}
+  .foot span {display: block; float: none; margin-top: 4px;}
+}
+@media (max-width: 640px) {
+  .mark {flex-basis: 42px; height: 42px; border-radius: 12px;}
+  .mark svg {width: 24px;}
+  .intro {gap: 12px; align-items: flex-start; margin: 0 0 3px;}
+  .intro h1 {font-size: 24px;}
+  .sub {font-size: 14px;}
+  .flight-art {right: -16px; max-width: 44%;}
+  .other div:not(:first-child) {padding-left: 13%;}
+}
+
+/* Máy bay và đường bay dùng hình nền để hiển thị cả trong trình xem của VS Code. */
+.mark svg, .sky .flight-art {display: none;}
+.mark::before {
+  content: ""; width: 65%; height: 65%;
+  background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='white' d='M28 4q-1-1-4 1l-7 6L5 9l-2 2 10 5-6 7-4-1-1 2 5 2 2 5 2-2-1-4 7-6 5 10 2-2-2-12 6-7q2-3 0-4'/%3E%3C/svg%3E");
+}
+.sky::before {
+  content: ""; position: absolute; inset: 0 0 0 auto; width: 48%;
+  background: right center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 168'%3E%3Ccircle cx='180' cy='80' r='112' fill='white' opacity='.055'/%3E%3Ccircle cx='180' cy='80' r='82' fill='white' opacity='.075'/%3E%3Cpath d='M-5 164C40 104 80 159 102 106C119 65 49 69 69 107C82 129 116 90 137 64' stroke='%23b9ebf6' stroke-width='2' fill='none' stroke-dasharray='5 6'/%3E%3Cpath transform='translate(167 42) rotate(37)' d='M0-34Q5-33 5-20L5-9 33 10 33 16 5 7 4 22 14 30 14 34 0 30 -14 34 -14 30 -4 22 -5 7 -33 16 -33 10 -5-9 -5-20Q-5-33 0-34' fill='white'/%3E%3C/svg%3E");
+}
+@media (min-width: 875px) and (max-height: 650px) {
+  .stMainBlockContainer, .block-container {padding: 18px 32px 10px !important;}
+  .intro {margin: 0; gap: 14px;} .intro h1 {font-size: 28px;}
+  .mark {flex-basis: 46px; height: 46px; border-radius: 13px;}
+  .sub {font-size: 14px; margin-top: 1px;}
+  [data-testid="stForm"] {padding: 17px 24px 20px !important;}
+  [data-testid="stForm"] [data-testid="stVerticalBlock"] {gap: 10px !important;}
+  .form-title {margin: 0; font-size: 19px;}
+  [data-testid="stFormSubmitButton"] button {min-height: 44px; margin-top: 5px;}
+  .sky {padding: 15px 24px 17px;} .price {font-size: 40px; margin: 2px 0;}
+  .stub {padding: 16px 24px 17px;} .summary {row-gap: 10px;}
+  .tear {margin: 14px -24px 12px;}
+  .other-title {margin-bottom: 8px;}
+  .foot {padding: 0; font-size: 12px;}
+}

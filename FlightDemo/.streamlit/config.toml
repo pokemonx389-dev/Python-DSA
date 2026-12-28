@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#006e75"
+backgroundColor = "#f1f6fa"
+secondaryBackgroundColor = "#f5f8fb"
+textColor = "#132d48"
+
+[server]
+address = "127.0.0.1"
+fileWatcherType = "none"
+
+[browser]
+serverAddress = "127.0.0.1"
+gatherUsageStats = false
